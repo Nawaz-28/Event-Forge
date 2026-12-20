@@ -30,9 +30,8 @@ db.exec(`
 `);
 
 app.use(express.json({ limit: "20kb" }));
-app.use(express.static("public"));
-// Serve frontend files from the public directory.
-app.use(express.static(path.join(__dirname, "public")));
+// Serve frontend assets from the repository root (index.html, style.css, app.js).
+app.use(express.static(__dirname));
 
 function clean(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -144,11 +143,8 @@ app.delete("/api/registrations/:id", (req, res) => {
   res.json({ message: "Registration cancelled." });
 });
 
-// SPA fallback: return the main frontend page for non-API routes.
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
-});
-app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/index.html");
+// Serve the homepage from the repository root.
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 app.listen(PORT, () => console.log(`EventForge running on port ${PORT}`));

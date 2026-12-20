@@ -30,7 +30,7 @@ db.exec(`
 `);
 
 app.use(express.json({ limit: "20kb" }));
-
+app.use(express.static("public"));
 // Serve frontend files from the public directory.
 app.use(express.static(path.join(__dirname, "public")));
 

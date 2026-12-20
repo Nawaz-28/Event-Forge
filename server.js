@@ -30,8 +30,16 @@ db.exec(`
 `);
 
 app.use(express.json({ limit: "20kb" }));
-// Serve frontend assets from the repository root (index.html, style.css, app.js).
-app.use(express.static(__dirname));
+// Serve only the public frontend files; keep server and database files private.
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+app.get("/style.css", (_req, res) => {
+  res.sendFile(path.join(__dirname, "style.css"));
+});
+app.get("/app.js", (_req, res) => {
+  res.sendFile(path.join(__dirname, "app.js"));
+});
 
 function clean(value) {
   return typeof value === "string" ? value.trim() : "";

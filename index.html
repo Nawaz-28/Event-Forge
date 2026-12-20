@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create events, register attendees, and manage event capacity.">
+  <title>EventForge — Make moments happen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#"><span class="brand-symbol">EF</span><span>EventForge</span></a>
+    <span class="nav-caption">EVENTS · PEOPLE · EXPERIENCES</span>
+    <a class="nav-link" href="#create">Host an event <span>↗</span></a>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker"><span class="pulse"></span> YOUR NEXT EXPERIENCE STARTS HERE</p>
+        <h1>Bring people<br>together. <em>Make it</em><br><em>memorable.</em></h1>
+        <p class="hero-sub">Discover experiences, reserve your place, and create events worth showing up for.</p>
+        <a class="hero-cta" href="#events">Explore events <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card">
+          <div class="art-top"><span>LIVE EXPERIENCES</span><span class="art-dot"></span></div>
+          <div class="art-big">Ideas<br>meet<br><strong>people.</strong></div>
+          <div class="art-bottom"><span>CREATE · CONNECT · GROW</span><span>✳</span></div>
+        </div>
+        <div class="floating-tag tag-one">✦ Make memories</div>
+        <div class="floating-tag tag-two">↗ Find your people</div>
+      </div>
+    </section>
+
+    <section class="create-section" id="create">
+      <div class="section-intro"><p class="kicker">FOR THE ORGANIZERS</p><h2>Make it happen.</h2><p>Set up your event in a few quick steps.</p></div>
+      <form id="event-form" class="create-form">
+        <label>Event name<input name="title" required maxlength="120" placeholder="Design & Tech Meetup"></label>
+        <label>Location<input name="location" required maxlength="150" placeholder="Campus auditorium / Online"></label>
+        <label>Date and time<input name="eventDate" type="datetime-local" required></label>
+        <label>Maximum attendees<input name="capacity" type="number" min="1" max="100000" required placeholder="100"></label>
+        <label class="wide">Event description<textarea name="description" rows="3" required maxlength="1000" placeholder="What will people experience at your event?"></textarea></label>
+        <button class="submit-btn wide" type="submit">Publish event <span>↗</span></button>
+        <p id="create-message" class="form-message wide" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="events-section" id="events">
+      <div class="events-head"><div><p class="kicker">FIND YOUR NEXT EXPERIENCE</p><h2>Upcoming events<span class="heading-star"> ✳</span></h2></div><button id="refresh-btn" class="refresh">Refresh ↻</button></div>
+      <div id="events-grid" class="events-grid"><div class="loading">Loading events...</div></div>
+    </section>
+    <section class="bottom-banner"><span class="banner-star">✳</span><div><h2>Good things happen<br>when we get together.</h2><p>Host an event. Meet someone new. Start something.</p></div><a href="#create">Create your event ↗</a></section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box"><button id="close-modal" class="modal-close" aria-label="Close">×</button><p class="kicker">SAVE YOUR PLACE</p><h2 id="modal-title">Join this event</h2><p id="modal-info" class="modal-info"></p>
+      <form id="register-form"><input type="hidden" name="eventId"><label>Your name<input name="name" required maxlength="100" placeholder="Full name"></label><label>Email address<input name="email" type="email" required maxlength="200" placeholder="you@example.com"></label><button class="submit-btn" type="submit">Confirm registration ↗</button></form><p id="register-message" class="form-message" aria-live="polite"></p>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <footer><a class="brand" href="#"><span class="brand-symbol">EF</span><span>EventForge</span></a><span>Built to bring people together.</span><span>Node.js · Express · SQLite</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

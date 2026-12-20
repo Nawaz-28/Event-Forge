@@ -4,51 +4,49 @@ A full-stack event creation and registration platform built with Node.js, Expres
 
 ## Features
 - Create events with title, description, date, location, and capacity
-- Browse events with live attendee counts and available spots
+- Browse events with attendee counts and available spots
 - Register attendees by name and email
 - Prevent duplicate registrations per event/email
 - Enforce event capacity
-- View event attendee list
-- Cancel registration using registration ID plus email
-- SQLite data storage
-- Responsive polished frontend connected to the backend API
+- View attendee lists and cancel registrations
 
 ## Run locally
-Requires Node.js 18+.
+Requires Node.js 22 (see `.node-version`).
 
 ```bash
 npm install
 npm start
 ```
 
-Visit http://localhost:3000
+Open http://localhost:3000.
 
 ## API
-- `GET /api/health` — server status
+- `GET /api/health` — service health
 - `GET /api/events` — list events
-- `POST /api/events` — create event
-- `POST /api/events/:id/register` — register attendee
+- `POST /api/events` — create an event
+- `POST /api/events/:id/register` — register an attendee
 - `GET /api/events/:id/registrations` — list attendees
-- `DELETE /api/registrations/:id` — cancel registration
+- `DELETE /api/registrations/:id` — cancel a registration
 
-## Deployment
-Build command: `npm install`  
-Start command: `npm start`  
-Root directory: blank if files are in repository root.
+## Render deployment
+- Runtime: Node
+- Build command: `npm install`
+- Start command: `npm start`
+- Root directory: leave blank (all app files are at repository root)
 
-SQLite is stored in `database.sqlite`. Hosting platforms with ephemeral storage may reset local database contents after restarts/redeploys. For persistent production data, configure a persistent disk or managed database.
-
-## Structure
+## Project structure
 ```text
-EventForge/
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
+Event-Forge/
 ├── server.js
 ├── package.json
-├── .gitignore
-└── README.md
+├── index.html
+├── style.css
+├── app.js
+├── .node-version
+└── .gitignore
 ```
 
-Demo project note: event creation and attendee-list access are open. Production use should add organizer authentication and stronger attendee privacy controls.
+The Express server serves the root-level frontend files and exposes the API under `/api`.
+
+## Storage note
+SQLite stores data in `database.sqlite`. Render's default filesystem may be ephemeral, so database contents can reset after a restart or redeploy unless a persistent disk is configured. For production, add persistent storage and organizer authentication before handling real attendee data.
